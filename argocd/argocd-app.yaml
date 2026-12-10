@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/argoproj/argo-cd
-    path: manifests/ha/install
+    path: manifests/cluster-install
     targetRevision: stable
   destination:
     server: https://kubernetes.default.svc
