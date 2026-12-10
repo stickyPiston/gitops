@@ -34,6 +34,8 @@ spec:
               ts=$(date -u +%Y%m%dT%H%M%SZ)
               aws s3 cp /backup/backup.sql "s3://$S3_BUCKET/postgres/$ts"
             env:
+            - name: HOME
+              value: /tmp
             - name: S3_BUCKET
               value: sticky-automatic-backups
             - name: AWS_DEFAULT_REGION
