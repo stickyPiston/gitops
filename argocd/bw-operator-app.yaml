@@ -14,6 +14,8 @@ spec:
     helm:
       valuesObject:
         settings:
+          bwApiUrl: https://api.bitwarden.eu
+          bwIdentityUrl: https://identity.bitwarden.eu
           bwSecretsManagerRefreshInterval: 300
   destination:
     server: https://kubernetes.default.svc
