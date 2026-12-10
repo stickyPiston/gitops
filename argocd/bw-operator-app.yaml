@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://bitwarden.github.io/helm-charts
     chart: sm-operator
-    targetRevision: sm-operator-2.0.3
+    targetRevision: 2.0.3
     helm:
       valuesObject:
         settings:
