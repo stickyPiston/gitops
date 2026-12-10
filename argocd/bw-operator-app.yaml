@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bitwarden-sm-operator
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-20"
+spec:
+  project: default
+  source:
+    repoURL: https://bitwarden.github.io/helm-charts
+    chart: sm-operator
+    targetRevision: sm-operator-2.0.3
+    helm:
+      valuesObject:
+        settings:
+          bwSecretsManagerRefreshInterval: 300
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: sm-operator-system
+  syncPolicy:
+    automated:
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
