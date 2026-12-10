@@ -14,7 +14,7 @@ spec:
           - name: dump
             image: postgres:14
             command: ["/bin/bash", "-c"]
-            args: ["pg_dumpall | gzip -9 > /backup/backup.sql"]
+            args: ["pg_dumpall | gzip -9 > /backup/backup.sql.gz"]
             env:
             - name: PGHOST
               value: postgres # The name of the non-headless service
@@ -32,7 +32,7 @@ spec:
             args:
             - |
               ts=$(date -u +%Y%m%dT%H%M%SZ)
-              aws s3 cp /backup/backup.sql "s3://$S3_BUCKET/postgres/$ts"
+              aws s3 cp /backup/backup.sql.gz "s3://$S3_BUCKET/postgres/$ts.sql.gz"
             env:
             - name: S3_BUCKET
               value: staging-sticky-automatic-backups
