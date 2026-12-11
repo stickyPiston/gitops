@@ -32,7 +32,7 @@ spec:
         - name: POSTGRES_PASSWORD
           value: postgres
         envFrom:
-        - secretKey:
+        - secretRef:
             name: db-passwords
         startupProbe:
           exec:
