@@ -1,0 +1,21 @@
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: pg-main-s3
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  retentionPolicy: "30d"
+  configuration:
+    destinationPath: s3://my-pg-backups/prod/
+    s3Credentials:
+      accessKeyId:
+        name: backup-s3-secrets
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: backup-s3-secrets
+        key: AWS_SECRET_ACCESS_KEY
+    wal:
+      compression: gzip
+    data:
+      compression: gzip

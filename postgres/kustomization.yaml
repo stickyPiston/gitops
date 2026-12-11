@@ -2,9 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: argocd
 resources:
-  - statefulset.yaml
-  - service.yaml
-  - init.yaml
-  - backup.yaml
-  - backup-secret.yaml
-  - db-passwords-secret.yaml
+- cluster.yaml
+- backup/backup-s3-secrets.yaml
+- backup/objectstore.yaml
+- backup/scheduled-backup.yaml
+- databases/kbg.yaml
