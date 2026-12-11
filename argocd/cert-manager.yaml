@@ -11,6 +11,10 @@ spec:
     targetRevision: 1.21.3
     helm:
       releaseName: cert-manager
+      valuesObject:
+        crds:
+          enabled: true
+          keep: true
   destination:
     server: "https://kubernetes.default.svc"
     namespace: argocd
