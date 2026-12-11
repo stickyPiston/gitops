@@ -7,3 +7,4 @@ resources:
   - init.yaml
   - backup.yaml
   - backup-secret.yaml
+  - db-passwords-secret.yaml
