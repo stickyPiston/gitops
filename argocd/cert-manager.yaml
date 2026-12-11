@@ -9,6 +9,8 @@ spec:
     chart: cert-manager
     repoURL: quay.io/jetstack/charts
     targetRevision: 1.21.3
+    helm:
+      releaseName: cert-manager
   destination:
     server: "https://kubernetes.default.svc"
     namespace: argocd

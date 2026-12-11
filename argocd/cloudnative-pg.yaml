@@ -9,6 +9,15 @@ spec:
     chart: cloudnative-pg
     repoURL: https://cloudnative-pg.github.io/charts
     targetRevision: 0.30.0
+    helm:
+      releaseName: cloudnative-pg
   destination:
     server: "https://kubernetes.default.svc"
     namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+    - ServerSideApply=true
