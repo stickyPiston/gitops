@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: default-gateway
+  namespace: argocd
+spec:
+  gatewayClassName: default-class
+  listeners:
+  - name: http
+    protocol: HTTP
+    port: 80
+    hostname: "localhost"
+    allowedRoutes:
+      namespaces:
+        from: Same
