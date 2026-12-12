@@ -4,7 +4,7 @@ metadata:
   name: default-gateway
   namespace: argocd
 spec:
-  gatewayClassName: default-class
+  gatewayClassName: kgateway
   listeners:
   - name: http
     protocol: HTTP
