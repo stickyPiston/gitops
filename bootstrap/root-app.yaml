@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/stickyPiston/gitops
     targetRevision: main
-    path: argocd
+    path: apps
     directory:
       recurse: true
   destination:
