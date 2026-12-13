@@ -5,10 +5,10 @@ metadata:
   namespace: argocd
 spec:
   parentRefs:
-  - name: default-cluster
+  - name: default-gateway
     sectionName: http
   hostnames:
-  - "localhost"
+  - cluster.local
   rules:
   - backendRefs:
     - name: argocd-server
