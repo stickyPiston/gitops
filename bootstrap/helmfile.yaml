@@ -1,0 +1,23 @@
+repositories:
+- name: argo
+  url: https://argoproj.github.io/argo-helm
+
+releases:
+- name: gateway-api-crds
+  namespace: argocd
+  chart: git::https://github.com/kubernetes-sigs/gateway-api.git@config/crd?ref=v1.7.0
+
+- name: argocd
+  namespace: argocd
+  createNamespace: true
+  chart: argo/argo-cd
+  version: ~5.46.0  # Specify the desired version
+  values:
+  - argocd-values.yaml
+
+- name: root
+  namespace: argocd
+  chart: argo/argocd-apps
+  needs: [argocd/argocd]
+  values:
+  - root-app.yaml
