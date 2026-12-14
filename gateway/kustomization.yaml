@@ -4,3 +4,4 @@ namespace: argocd
 resources:
 - gateway.yaml
 - route.yaml
+- health-policy.yaml
