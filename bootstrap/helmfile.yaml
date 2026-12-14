@@ -11,7 +11,7 @@ releases:
   namespace: argocd
   createNamespace: true
   chart: argo/argo-cd
-  version: ~5.46.0  # Specify the desired version
+  version: 7.8.0
   values:
   - argocd-values.yaml
 
