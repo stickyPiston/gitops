@@ -8,7 +8,7 @@ spec:
   - name: default-gateway
     sectionName: http
   hostnames:
-  - cluster.local
+  - localhost
   rules:
   - backendRefs:
     - name: argocd-server

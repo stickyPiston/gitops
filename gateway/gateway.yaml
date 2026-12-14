@@ -8,8 +8,8 @@ spec:
   listeners:
   - name: http
     protocol: HTTP
-    port: 80
-    hostname: cluster.local
+    port: 8080
+    hostname: localhost
     allowedRoutes:
       namespaces:
         from: All
