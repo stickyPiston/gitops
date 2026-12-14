@@ -9,7 +9,7 @@ spec:
   - name: http
     protocol: HTTP
     port: 8080
-    hostname: localhost
+    hostname: "*.localhost"
     allowedRoutes:
       namespaces:
         from: All
