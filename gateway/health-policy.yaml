@@ -1,0 +1,14 @@
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: ListenerPolicy
+metadata:
+  name: healthcheck
+  namespace: argocd
+spec:
+  targetRefs:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    name: default-gateway
+  default:
+    httpSettings:
+      healthCheck:
+        path: /check/healthz
