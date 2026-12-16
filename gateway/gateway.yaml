@@ -9,7 +9,7 @@ spec:
   - name: http
     protocol: HTTP
     port: 8080
-    hostname: "*.local"
+    hostname: "*.svsticky.local"
     allowedRoutes:
       namespaces:
         from: All
