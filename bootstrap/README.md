@@ -1,4 +1,8 @@
 ```sh
-helm upgrade --install argocd argo/argo-cd -n argocd --create-namespace -f ./argocd.yaml --wait
-helm upgrade --install root argo/argocd-apps -n argocd -f ./root-app.yaml
+# Preparation
+kubectl create ns argocd
+kubectl create secret generic bw-auth-token -n argocd --from-literal=token='<bw-secrets-token>'
+
+# Set up argocd and load the root project into it
+helmfile apply --skip-diff-on-install
 ```
