@@ -8,11 +8,12 @@ spec:
   generators:
   - list:
       elements:
-      - repo: 'kbg'
+      - name: 'kbg'
+        repo: 'fuzzy-waffle'
         wave: "10"
   template:
     metadata:
-      name: '{{.repo}}'
+      name: '{{.name}}'
       annotations:
         argocd.argoproj.io/sync-wave: '{{.wave}}'
     spec:
