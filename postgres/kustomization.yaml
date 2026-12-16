@@ -6,4 +6,3 @@ resources:
 - backup/backup-s3-secrets.yaml
 - backup/objectstore.yaml
 - backup/scheduled-backup.yaml
-- databases/kbg.yaml
