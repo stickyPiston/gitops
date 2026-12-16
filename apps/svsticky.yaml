@@ -10,12 +10,11 @@ spec:
       elements:
       - name: 'kbg'
         repo: 'fuzzy-waffle'
-        wave: "10"
   template:
     metadata:
       name: '{{.name}}'
       annotations:
-        argocd.argoproj.io/sync-wave: '{{.wave}}'
+        argocd.argoproj.io/sync-wave: '{{dig "wave" "10" .}}'
     spec:
       project: default
       source:
